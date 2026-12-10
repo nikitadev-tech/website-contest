@@ -3,80 +3,670 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Конкурс</title>
+<title>Код профессии — МГЭК | От берестяной грамоты до цифровой энергосети</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    background: #d9d9d9; /* нейтральный серый */
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 24px;
-    padding: 24px 0;
+  :root{
+    --bg:#070d1a;
+    --bg2:#0b1428;
+    --panel:rgba(20,32,60,.62);
+    --panel2:rgba(13,23,48,.55);
+    --line:rgba(120,150,200,.18);
+    --line-strong:rgba(120,150,200,.32);
+    --gold:#f5b83d;
+    --gold-soft:#ffd27a;
+    --electric:#38d0f0;
+    --electric-soft:#8de6ff;
+    --violet:#7c8cff;
+    --text:#e9eefb;
+    --muted:#93a5c6;
+    --radius:22px;
   }
 
-  /* Заголовок-заглушка */
-  .title {
-    width: 95%;
-    text-align: center;
-    text-transform: uppercase;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    font-size: clamp(28px, 6vw, 72px);
-    color: #2b2b2b;
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+
+  body{
+    font-family:'Manrope',system-ui,-apple-system,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.65;
+    overflow-x:hidden;
+    position:relative;
+    -webkit-font-smoothing:antialiased;
   }
 
-  /* Блок с текстом */
-  .text-block {
-    width: 70%;
-    height: 20vh;               /* 20% высоты окна */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #efefef;
-    color: #444;
-    border-radius: 10px;
-    font-size: clamp(16px, 1.8vw, 24px);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  /* Фоновые свечения и сетка */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background:
+      radial-gradient(620px 420px at 12% -2%, rgba(56,208,240,.14), transparent 62%),
+      radial-gradient(720px 520px at 88% 12%, rgba(245,184,61,.11), transparent 62%),
+      radial-gradient(900px 620px at 50% 108%, rgba(124,140,255,.12), transparent 62%);
+    pointer-events:none;
+    z-index:0;
+  }
+  body::after{
+    content:"";
+    position:fixed; inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.055) 1px, transparent 1px);
+    background-size:28px 28px;
+    -webkit-mask-image:radial-gradient(circle at 50% 25%, #000 0%, transparent 78%);
+            mask-image:radial-gradient(circle at 50% 25%, #000 0%, transparent 78%);
+    pointer-events:none;
+    z-index:0;
   }
 
-  /* Ряд картинок */
-  .gallery {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 16px;
-    padding: 0 16px;
+  .wrap{max-width:1160px;margin:0 auto;padding:0 26px;position:relative;z-index:1}
+
+  a{color:inherit;text-decoration:none}
+
+  /* ===== NAV ===== */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(7,13,26,.72);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1160px;margin:0 auto;padding:16px 26px;
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+  }
+  .brand{display:flex;align-items:center;gap:13px}
+  .brand-mark{
+    width:40px;height:40px;border-radius:12px;flex:0 0 auto;
+    display:grid;place-items:center;
+    background:linear-gradient(140deg, rgba(245,184,61,.22), rgba(56,208,240,.22));
+    border:1px solid var(--line-strong);
+    box-shadow:0 0 24px -6px rgba(56,208,240,.5);
+  }
+  .brand-mark svg{width:20px;height:20px}
+  .brand-text b{display:block;font-family:'Unbounded',sans-serif;font-size:14px;letter-spacing:.02em}
+  .brand-text span{display:block;font-size:11.5px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+  .nav-links{display:flex;gap:26px;font-size:14.5px;color:var(--muted);font-weight:600}
+  .nav-links a{transition:color .2s}
+  .nav-links a:hover{color:var(--electric-soft)}
+  .nav-cta{
+    font-size:13.5px;font-weight:800;padding:11px 20px;border-radius:12px;
+    background:linear-gradient(135deg,var(--gold),#ff9f1c);color:#231607;
+    box-shadow:0 10px 26px -12px rgba(245,184,61,.8);
+    transition:transform .2s;
+  }
+  .nav-cta:hover{transform:translateY(-2px)}
+
+  /* ===== HERO ===== */
+  .hero{position:relative;padding:96px 0 70px;text-align:center}
+  .hero-glow{
+    position:absolute;left:50%;top:6%;transform:translateX(-50%);
+    width:min(720px,92vw);height:420px;border-radius:50%;
+    background:radial-gradient(closest-side, rgba(56,208,240,.22), rgba(245,184,61,.08) 55%, transparent 75%);
+    filter:blur(24px);
+    animation:pulseGlow 7s ease-in-out infinite;
+    pointer-events:none;z-index:0;
+  }
+  @keyframes pulseGlow{0%,100%{opacity:.55}50%{opacity:1}}
+
+  .kicker{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;
+    color:var(--muted);
+    padding:9px 18px;border:1px solid var(--line);border-radius:100px;
+    background:rgba(255,255,255,.03);
+    position:relative;z-index:1;
+  }
+  .kicker .dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--gold);
+    box-shadow:0 0 12px 2px rgba(245,184,61,.85);
+    animation:pulseGlow 2.4s ease-in-out infinite;
   }
 
-  .gallery img {
-    flex: 1 1 0;                /* все три одинаковой ширины */
-    width: 100%;
-    height: 35vh;               /* одинаковая высота для всех */
-    min-height: 180px;
-    object-fit: cover;          /* подгоняем без искажений, обрезая края */
-    object-position: center;
-    border-radius: 10px;
-    display: block;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  h1{
+    font-family:'Unbounded',sans-serif;
+    font-weight:700;
+    font-size:clamp(2.7rem,7.4vw,5.4rem);
+    line-height:1.02;
+    letter-spacing:-.02em;
+    margin:26px 0 8px;
+    position:relative;z-index:1;
+  }
+  h1 .grad{
+    background:linear-gradient(105deg,var(--gold) 8%,var(--gold-soft) 32%,var(--electric-soft) 72%,var(--electric));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero-sub{
+    font-family:'Unbounded',sans-serif;
+    font-weight:400;
+    font-size:clamp(1rem,2.3vw,1.42rem);
+    color:#c7d4ee;
+    margin:18px auto 0;
+    max-width:760px;
+    letter-spacing:-.01em;
+    position:relative;z-index:1;
+  }
+  .hero-sub .sep{color:var(--gold);padding:0 .35em}
+  .hero-lead{
+    max-width:680px;margin:26px auto 0;
+    color:var(--muted);font-size:16.5px;
+    position:relative;z-index:1;
+  }
+
+  .hero-actions{
+    display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
+    margin:40px 0 0;position:relative;z-index:1;
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:11px;
+    padding:16px 30px;border-radius:14px;
+    font-weight:800;font-size:15px;letter-spacing:.01em;
+    border:1px solid transparent;cursor:pointer;
+    transition:transform .22s, box-shadow .22s, border-color .22s, color .22s;
+  }
+  .btn svg{width:18px;height:18px}
+  .btn-primary{
+    background:linear-gradient(135deg,var(--gold),#ff9f1c);
+    color:#231607;
+    box-shadow:0 14px 34px -14px rgba(245,184,61,.85);
+  }
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 20px 44px -14px rgba(245,184,61,1)}
+  .btn-ghost{
+    border-color:var(--line-strong);
+    background:rgba(255,255,255,.035);
+    color:var(--text);
+  }
+  .btn-ghost:hover{border-color:var(--electric);color:var(--electric-soft);transform:translateY(-3px)}
+
+  .hero-stats{
+    display:flex;justify-content:center;gap:14px;flex-wrap:wrap;
+    margin:52px 0 0;position:relative;z-index:1;
+  }
+  .stat{
+    padding:14px 22px;border-radius:16px;
+    border:1px solid var(--line);
+    background:var(--panel2);
+    backdrop-filter:blur(6px);
+    min-width:132px;
+  }
+  .stat b{
+    display:block;font-family:'Unbounded',sans-serif;font-size:24px;font-weight:700;
+    background:linear-gradient(120deg,var(--gold-soft),var(--electric-soft));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .stat span{font-size:12.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+
+  /* ===== SECTION HEADERS ===== */
+  section{position:relative;z-index:1}
+  .sec{padding:78px 0}
+  .sec-head{max-width:760px;margin-bottom:46px}
+  .sec-tag{
+    display:inline-block;font-size:12px;font-weight:800;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--electric);
+    padding:7px 14px;border-radius:100px;
+    border:1px solid rgba(56,208,240,.3);
+    background:rgba(56,208,240,.07);
+    margin-bottom:20px;
+  }
+  .sec-head h2{
+    font-family:'Unbounded',sans-serif;font-weight:600;
+    font-size:clamp(1.75rem,3.6vw,2.7rem);
+    line-height:1.14;letter-spacing:-.02em;
+  }
+  .sec-head p{color:var(--muted);font-size:16.5px;margin-top:18px}
+
+  /* ===== INTRO TRIPLE ===== */
+  .triple{
+    display:grid;gap:18px;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  }
+  .pillar{
+    padding:28px 26px;border-radius:18px;
+    border:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(20,32,60,.55),rgba(13,23,48,.35));
+    transition:border-color .25s, transform .25s;
+  }
+  .pillar:hover{border-color:var(--line-strong);transform:translateY(-4px)}
+  .pillar .ico{
+    width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
+    margin-bottom:16px;
+    background:rgba(56,208,240,.1);
+    border:1px solid rgba(56,208,240,.28);
+  }
+  .pillar .ico svg{width:22px;height:22px;stroke:var(--electric-soft)}
+  .pillar h3{font-family:'Unbounded',sans-serif;font-size:1.05rem;font-weight:600;margin-bottom:8px}
+  .pillar p{color:var(--muted);font-size:14.5px}
+
+  /* ===== ROUTE CARDS ===== */
+  .cards{
+    display:grid;gap:22px;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  }
+  .card{
+    position:relative;overflow:hidden;
+    padding:34px 30px 30px;
+    border-radius:var(--radius);
+    border:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(20,32,60,.72),rgba(11,20,40,.55));
+    transition:transform .3s, border-color .3s, box-shadow .3s;
+  }
+  .card::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--accent),transparent 85%);
+    opacity:.9;
+  }
+  .card::after{
+    content:"";position:absolute;right:-70px;top:-70px;width:200px;height:200px;border-radius:50%;
+    background:radial-gradient(closest-side, color-mix(in srgb, var(--accent) 26%, transparent), transparent 72%);
+    opacity:0;transition:opacity .35s;pointer-events:none;
+  }
+  .card:hover{transform:translateY(-7px);border-color:color-mix(in srgb, var(--accent) 55%, transparent);box-shadow:0 30px 60px -30px color-mix(in srgb, var(--accent) 60%, transparent)}
+  .card:hover::after{opacity:1}
+  .card--past{--accent:var(--gold)}
+  .card--now{--accent:var(--electric)}
+  .card--future{--accent:var(--violet)}
+
+  .era{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--accent);
+    padding:6px 13px;border-radius:100px;
+    border:1px solid color-mix(in srgb, var(--accent) 38%, transparent);
+    background:color-mix(in srgb, var(--accent) 12%, transparent);
+    margin-bottom:20px;
+  }
+  .era i{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px 1px var(--accent)}
+  .card h3{
+    font-family:'Unbounded',sans-serif;font-weight:600;
+    font-size:1.45rem;letter-spacing:-.01em;margin-bottom:6px;
+  }
+  .card .years{font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.04em;margin-bottom:16px;display:block}
+  .card p{color:#b8c6e2;font-size:14.7px;margin-bottom:20px}
+  .card ul{list-style:none;display:grid;gap:11px}
+  .card li{
+    position:relative;padding-left:24px;
+    font-size:14.3px;color:#a6b6d6;
+  }
+  .card li::before{
+    content:"";position:absolute;left:0;top:.55em;
+    width:10px;height:10px;border-radius:3px;
+    background:color-mix(in srgb, var(--accent) 70%, transparent);
+    box-shadow:0 0 10px -1px var(--accent);
+    transform:rotate(45deg);
+  }
+
+  /* ===== TIMELINE ===== */
+  .timeline{position:relative;margin-top:10px}
+  .timeline::before{
+    content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;
+    background:linear-gradient(180deg,var(--gold),var(--electric) 55%,var(--violet));
+    opacity:.55;
+    border-radius:2px;
+  }
+  .titem{position:relative;padding:0 0 34px 46px;--accent:var(--gold)}
+  .titem:last-child{padding-bottom:0}
+  .titem::before{
+    content:"";position:absolute;left:2px;top:7px;
+    width:16px;height:16px;border-radius:50%;
+    background:var(--bg);
+    border:3px solid var(--accent);
+    box-shadow:0 0 0 5px color-mix(in srgb, var(--accent) 14%, transparent), 0 0 16px -1px var(--accent);
+  }
+  .titem:nth-child(1){--accent:var(--gold)}
+  .titem:nth-child(2){--accent:#ffb45e}
+  .titem:nth-child(3){--accent:var(--electric)}
+  .titem:nth-child(4){--accent:#5fd7e8}
+  .titem:nth-child(5){--accent:var(--violet)}
+  .titem:nth-child(6){--accent:#b48cff}
+
+  .t-year{
+    font-family:'Unbounded',sans-serif;font-weight:700;font-size:1.05rem;
+    color:var(--accent);letter-spacing:.01em;
+  }
+  .t-title{font-weight:800;font-size:1.06rem;margin:3px 0 5px}
+  .t-desc{color:var(--muted);font-size:14.4px;max-width:620px}
+
+  /* ===== QUEST / CTA ===== */
+  .quest{
+    position:relative;overflow:hidden;
+    border-radius:28px;
+    border:1px solid var(--line-strong);
+    background:
+      radial-gradient(600px 300px at 12% 0%, rgba(245,184,61,.16), transparent 60%),
+      radial-gradient(600px 300px at 88% 100%, rgba(56,208,240,.18), transparent 60%),
+      linear-gradient(180deg,rgba(20,32,60,.8),rgba(9,16,32,.85));
+    padding:56px 48px;
+  }
+  .quest h2{
+    font-family:'Unbounded',sans-serif;font-weight:600;
+    font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.14;letter-spacing:-.02em;
+    max-width:640px;
+  }
+  .quest > p{color:var(--muted);font-size:16.5px;margin:18px 0 34px;max-width:620px}
+  .stations{
+    display:grid;gap:14px;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    margin-bottom:38px;
+  }
+  .station{
+    display:flex;align-items:center;gap:14px;
+    padding:18px 20px;border-radius:16px;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.035);
+    transition:border-color .25s, transform .25s;
+  }
+  .station:hover{border-color:var(--gold);transform:translateY(-3px)}
+  .station .num{
+    width:34px;height:34px;flex:0 0 auto;border-radius:10px;
+    display:grid;place-items:center;
+    font-family:'Unbounded',sans-serif;font-weight:700;font-size:14px;
+    background:rgba(245,184,61,.14);
+    border:1px solid rgba(245,184,61,.4);
+    color:var(--gold-soft);
+  }
+  .station b{font-size:14.5px;font-weight:800;display:block}
+  .station span{font-size:12.5px;color:var(--muted)}
+
+  /* ===== FOOTER ===== */
+  footer{
+    margin-top:40px;
+    border-top:1px solid var(--line);
+    padding:44px 0 54px;
+    position:relative;z-index:1;
+  }
+  .foot-inner{
+    display:flex;justify-content:space-between;align-items:flex-start;gap:30px;flex-wrap:wrap;
+  }
+  .foot-brand{max-width:420px}
+  .foot-brand b{font-family:'Unbounded',sans-serif;font-size:15px;display:block;margin-bottom:8px}
+  .foot-brand p{color:var(--muted);font-size:13.5px}
+  .foot-meta{font-size:13px;color:var(--muted);text-align:right}
+  .foot-meta .badge{
+    display:inline-block;margin-top:10px;padding:6px 13px;border-radius:100px;
+    border:1px solid var(--line);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;
+    color:var(--electric);
+  }
+
+  @media (max-width:820px){
+    .nav-links{display:none}
+    .hero{padding:72px 0 50px}
+    .quest{padding:40px 26px}
+    .sec{padding:60px 0}
+    .foot-inner{flex-direction:column}
+    .foot-meta{text-align:left}
   }
 </style>
 </head>
 <body>
 
-  <h1 class="title">НАДПИСЬ</h1>
+<!-- ================= NAV ================= -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="url(#g1)" stroke-width="2" stroke-linejoin="round">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffd27a"/>
+              <stop offset="1" stop-color="#8de6ff"/>
+            </linearGradient>
+          </defs>
+          <path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <b>Код профессии</b>
+        <span>МГЭК · конкурсный проект</span>
+      </span>
+    </a>
 
-  <div class="text-block">блаблаблаблабла</div>
+    <nav class="nav-links">
+      <a href="#idea">Идея</a>
+      <a href="#route">Маршрут</a>
+      <a href="#time">Лента времени</a>
+      <a href="#quest">Квест</a>
+    </nav>
 
-  <div class="gallery">
-    <img src="assets/2300110_amp.jpeg" alt="Картинка 1">
-    <img src="assets/istockphoto-2228615340-612x612.jpg" alt="Картинка 2">
-    <img src="assets/i.webp" alt="Картинка 3">
+    <a class="nav-cta" href="#quest">Пройти маршрут</a>
   </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="wrap">
+      <span class="kicker"><span class="dot"></span> Могилёвский государственный электротехнический колледж</span>
+
+      <h1>Код <span class="grad">профессии</span></h1>
+
+      <p class="hero-sub">
+        От берестяной грамоты <span class="sep">—</span> до цифровой энергосети
+      </p>
+
+      <p class="hero-lead">
+        Проект-путешествие во времени: как образование в Беларуси помогало стране
+        получать свет и держать связь — и какие профессии ждут подростков в будущем.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#route">
+          Пройти маршрут
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#time">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          Лента времени
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat"><b>3</b><span>эпохи</span></div>
+        <div class="stat"><b>2</b><span>профессии</span></div>
+        <div class="stat"><b>70</b><span>лет колледжу</span></div>
+        <div class="stat"><b>1</b><span>маршрут</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= IDEA ================= -->
+  <section class="sec" id="idea">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">О чём этот проект</span>
+        <h2>Три нити, из которых соткана страна</h2>
+        <p>
+          Образование, энергия и связь — это не три отдельные истории, а один механизм.
+          Знания готовили людей, люди строили энергосистему и почтовую сеть, а сеть и свет
+          делали знания доступными для следующих поколений. Мы показываем подросткам
+          эту цепочку — и место колледжа в ней.
+        </p>
+      </div>
+
+      <div class="triple">
+        <div class="pillar">
+          <span class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h7a3 3 0 0 1 3 3v11a2.5 2.5 0 0 0-2.5-2.5H4V5z"/><path d="M20 5h-6a2 2 0 0 0-2 2v12a2.5 2.5 0 0 1 2.5-2.5H20V5z"/></svg>
+          </span>
+          <h3>Образование</h3>
+          <p>От народной педагогики и братских школ до колледжа как центра непрерывного обучения.</p>
+        </div>
+
+        <div class="pillar">
+          <span class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+          </span>
+          <h3>Энергия</h3>
+          <p>От мельничного колеса до Smart Grid: энергетик — профессия, которая держит страну включённой.</p>
+        </div>
+
+        <div class="pillar">
+          <span class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3 6.5 9 7 9-7"/></svg>
+          </span>
+          <h3>Связь</h3>
+          <p>От гонцов на трактах ВКЛ до «Мобильного почтальона» и цифровой логистики.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ROUTE ================= -->
+  <section class="sec" id="route">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Маршрут проекта</span>
+        <h2>Три эпохи — три шага к профессии</h2>
+        <p>Каждый блок маршрута — это история образования, история профессии и интерактив, в котором подросток пробует себя.</p>
+      </div>
+
+      <div class="cards">
+
+        <article class="card card--past">
+          <span class="era"><i></i>Эпоха I</span>
+          <h3>Корни</h3>
+          <span class="years">Древность — XIX век</span>
+          <p>
+            Образование на белорусских землях начиналось с народной педагогики и монастырских
+            школ. Уже тогда существовали первые «энергетики» и «связисты» — мельники и гонцы.
+          </p>
+          <ul>
+            <li>Школы при монастырях, Полоцкая и Городенская школы зодчества</li>
+            <li>Франциск Скорина и братские школы — книга как первый носитель знаний</li>
+            <li>Мельники — первые инженеры силы воды и ветра</li>
+            <li>Гонцы и ямы на трактах ВКЛ — первая почтовая сеть</li>
+          </ul>
+        </article>
+
+        <article class="card card--now">
+          <span class="era"><i></i>Эпоха II</span>
+          <h3>Становление</h3>
+          <span class="years">XX век — наши дни</span>
+          <p>
+            Индустриализация превратила ремесло в профессию. Появились энергосистема и
+            почтовая сеть — а вместе с ними колледжи, которые готовят для них кадры.
+          </p>
+          <ul>
+            <li>План ГОЭЛРО и рождение Белорусской энергосистемы</li>
+            <li>Десятки тысяч специалистов в системе «Белэнерго»</li>
+            <li>От фанерной посылки — к «Мобильному почтальону»</li>
+            <li>МГЭК: 70 лет подготовки кадров для энергии и связи</li>
+          </ul>
+        </article>
+
+        <article class="card card--future">
+          <span class="era"><i></i>Эпоха III</span>
+          <h3>Проект будущего</h3>
+          <span class="years">XXI век и далее</span>
+          <p>
+            Профессии не исчезают — они меняются. Энергетик и почтовик будущего работают
+            с цифровыми сетями, дронами и данными, но сохраняют главное — ответственность и доверие.
+          </p>
+          <ul>
+            <li>«Зелёная» энергетика и умные сети Smart Grid</li>
+            <li>Накопители энергии и балансировка системы</li>
+            <li>Дроны-доставщики и цифровая логистика</li>
+            <li>Кибербезопасность почтовых сервисов</li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TIMELINE ================= -->
+  <section class="sec" id="time">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Лента времени</span>
+        <h2>Как знания, свет и связь двигали страну</h2>
+        <p>Ключевые точки маршрута — от первой печатной книги до проекта, который вы читаете сейчас.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="titem">
+          <div class="t-year">1517</div>
+          <div class="t-title">Франциск Скорина</div>
+          <div class="t-desc">Первая печатная книга на белорусских землях — знание выходит за стены монастырей.</div>
+        </div>
+
+        <div class="titem">
+          <div class="t-year">XIX век</div>
+          <div class="t-title">Телеграф и почтовые конторы</div>
+          <div class="t-desc">На Могилёвщине появляются первые почтовые и телеграфные отделения — связь становится профессией.</div>
+        </div>
+
+        <div class="titem">
+          <div class="t-year">1920-е</div>
+          <div class="t-title">План ГОЭЛРО</div>
+          <div class="t-desc">Электрификация меняет страну: появляется массовая профессия энергетика.</div>
+        </div>
+
+        <div class="titem">
+          <div class="t-year">1931</div>
+          <div class="t-title">Рождение Белорусской энергосистемы</div>
+          <div class="t-desc">Единая энергосистема, которой сегодня исполняется 95 лет, объединяет города и сёла.</div>
+        </div>
+
+        <div class="titem">
+          <div class="t-year">1950-е</div>
+          <div class="t-title">Основание колледжа</div>
+          <div class="t-desc">В Могилёве создаётся электротехнический колледж — кузница кадров для энергии и связи.</div>
+        </div>
+
+        <div class="titem">
+          <div class="t-year">Сегодня</div>
+          <div class="t-title">Проект «Код профессии»</div>
+          <div class="t-desc">Маршрут, который помогает подросткам узнать страну, историю, культуру и попробовать будущую профессию.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= QUEST ================= -->
+  <section class="sec" id="quest">
+    <div class="wrap">
+      <div class="quest">
+        <h2>Попробуй профессию на вкус</h2>
+        <p>
+          Профориентационный квест для школьников: ребята проходят четыре станции,
+          где история встречается с современными технологиями, а профессия — с личным опытом.
+        </p>
+
+        <div class="stations">
+          <div class="station"><span class="num">01</span><div><b>Древняя школа</b><span>каллиграфия пером</span></div></div>
+          <div class="station"><span class="num">02</span><div><b>Электрическая цепь</b><span>зажги лампочку</span></div></div>
+          <div class="station"><span class="num">03</span><div><b>Цифровая почта</b><span>расшифруй индекс</span></div></div>
+          <div class="station"><span class="num">04</span><div><b>Профессия 2040</b><span>нарисуй будущее</span></div></div>
+        </div>
+
+        <a class="btn btn-primary" href="#top">
+          Записаться на квест
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <b>Код профессии</b>
+      <p>Могилёвский государственный электротехнический колледж. Проект об образовании, энергетике и почте — от истоков до будущего.</p>
+    </div>
+    <div class="foot-meta">
+      Тестовая версия первой страницы · 2026
+      <br>
+      <span class="badge">Конкурсный проект</span>
+    </div>
+  </div>
+</footer>
 
 </body>
 </html>
