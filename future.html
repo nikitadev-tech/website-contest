@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Образование в будущем — МГЭК</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; background: #f4f8fb; color: #2c3e50; line-height: 1.6; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+  .page-header { background: linear-gradient(135deg, #0d3b66 0%, #1e6bb8 100%); color: #fff; padding: 50px 0 40px; }
+  .page-header .container { text-align: center; }
+  .page-header h1 { font-size: 30px; font-weight: 800; margin-bottom: 12px; }
+  .page-header p { font-size: 16px; opacity: 0.9; max-width: 700px; margin: 0 auto; }
+
+  .back-link { display: inline-block; margin: 20px 0 0; color: #1e6bb8; text-decoration: none; font-weight: 600; font-size: 14px; }
+  .back-link:hover { text-decoration: underline; }
+
+  .section { padding: 40px 0; }
+  .section h2 { font-size: 24px; color: #0d3b66; margin-bottom: 24px; padding-bottom: 10px; border-bottom: 3px solid #1e6bb8; }
+
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+
+  .info-card { background: #fff; border-radius: 14px; padding: 24px; box-shadow: 0 4px 14px rgba(0,0,0,0.06); border-top: 4px solid #1e6bb8; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  .info-card:hover { transform: translateY(-5px); box-shadow: 0 12px 24px rgba(0,0,0,0.12); }
+  .info-card h3 { font-size: 18px; color: #0d3b66; margin-bottom: 10px; }
+  .info-card p { font-size: 14px; color: #555; }
+  .info-card .icon { font-size: 28px; margin-bottom: 10px; display: block; }
+
+  .profession-choice { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin: 30px 0; }
+
+  .choice-card { background: #fff; border-radius: 16px; padding: 30px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); border: 2px solid transparent; transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; text-decoration: none; color: inherit; display: block; }
+  .choice-card:hover { border-color: #1e6bb8; transform: translateY(-5px); box-shadow: 0 12px 24px rgba(0,0,0,0.12); }
+  .choice-card h3 { font-size: 20px; color: #0d3b66; margin-bottom: 14px; }
+  .choice-card .big-icon { font-size: 42px; display: block; margin-bottom: 14px; }
+  .choice-card ul { margin: 14px 0 0 18px; font-size: 14px; color: #444; }
+  .choice-card li { margin-bottom: 6px; }
+
+  .cta-box { background: linear-gradient(135deg, #0d3b66 0%, #1e6bb8 100%); color: #fff; border-radius: 16px; padding: 36px; text-align: center; margin: 40px 0; }
+  .cta-box h2 { color: #fff; border-bottom: none; margin-bottom: 14px; font-size: 24px; padding-bottom: 0; }
+  .cta-box p { font-size: 16px; opacity: 0.95; max-width: 600px; margin: 0 auto 20px; }
+  .cta-button { display: inline-block; background: #fff; color: #0d3b66; font-weight: 700; padding: 14px 32px; border-radius: 30px; text-decoration: none; font-size: 15px; transition: transform 0.2s, box-shadow 0.2s; }
+  .cta-button:hover { transform: scale(1.04); box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+
+  .footer { padding: 30px 0; font-size: 13px; color: #8899aa; border-top: 1px solid #e0e8f0; background: #fff; text-align: center; }
+
+  @media (max-width: 600px) { .page-header h1 { font-size: 22px; } .section h2 { font-size: 20px; } .card-grid { grid-template-columns: 1fr; } .profession-choice { grid-template-columns: 1fr; } .cta-box { padding: 28px 20px; } }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <div class="container">
+    <h1>Образование в будущем</h1>
+    <p>Примерь профессию — и узнай, куда ведёт твой маршрут</p>
+  </div>
+</header>
+
+<div class="container">
+  <a href="index.html" class="back-link">← На главную</a>
+</div>
+
+<section class="section">
+  <div class="container">
+    <h2>Профессии будущего: энергетика</h2>
+    <div class="card-grid">
+      <div class="info-card">
+        <span class="icon">🔌</span>
+        <h3>Цифровые сети</h3>
+        <p>Умные электросети сами распределяют нагрузку, находят неисправности и экономят энергию. Специалист по цифровым сетям — это энергетик + IT.</p>
+      </div>
+      <div class="info-card">
+        <span class="icon">🌱</span>
+        <h3>Зелёная энергетика</h3>
+        <p>Солнечные панели, ветроустановки, биогаз. Беларусь развивает возобновляемую энергетику — нужны инженеры, которые умеют её проектировать и обслуживать.</p>
+      </div>
+      <div class="info-card">
+        <span class="icon">🛡️</span>
+        <h3>Кибербезопасность энергосистем</h3>
+        <p>Электростанции и сети — объекты критической инфраструктуры. Их нужно защищать от хакерских атак. Это новое направление на стыке энергетики и IT.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:#fff;">
+  <div class="container">
+    <h2>Профессии будущего: почта и связь</h2>
+    <div class="card-grid">
+      <div class="info-card">
+        <span class="icon">📦</span>
+        <h3>Логистика и e-commerce</h3>
+        <p>Почта превращается в центр доставки товаров из интернет-магазинов. Нужны специалисты по логистике, складской обработке, управлению потоками посылок.</p>
+      </div>
+      <div class="info-card">
+        <span class="icon">🚁</span>
+        <h3>Дроны-доставка</h3>
+        <p>Беспилотники уже доставляют небольшие грузы в труднодоступные районы. Оператор дронов и специалист по беспилотной логистике — профессия ближайшего будущего.</p>
+      </div>
+      <div class="info-card">
+        <span class="icon">💳</span>
+        <h3>Цифровые сервисы</h3>
+        <p>Почтовые отделения становятся центрами финансовых и государственных услуг. Оператор почты будущего — это консультант по цифровым сервисам.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>Примерь профессию</h2>
+    <p style="margin-bottom:20px; color:#555;">Выбери направление — и посмотри, какие навыки и предметы тебе понадобятся.</p>
+
+    <div class="profession-choice">
+      <a href="https://mpek.by/abiturientu/priem-pto/spetsialnostipto/" target="_blank" rel="noopener" class="choice-card">
+        <span class="big-icon">⚡</span>
+        <h3>Я хочу быть энергетиком</h3>
+        <p style="font-size:14px; color:#555; margin-bottom:10px;">Что нужно подтянуть уже сейчас:</p>
+        <ul>
+          <li><strong>Физика</strong> — электричество, цепи, энергия</li>
+          <li><strong>Математика</strong> — расчёты и схемы</li>
+          <li><strong>Информатика</strong> — цифровые системы управления</li>
+          <li><strong>Техническое мышление</strong> — практика, схемы, механизмы</li>
+        </ul>
+        <p style="margin-top:14px; font-size:14px; color:#1e6bb8; font-weight:600;">Маршрут: 9 класс → МГЭК (энергетика) → работа или вуз (БНТУ, БГУИР)</p>
+      </a>
+
+      <a href="https://mpek.by/abiturientu/priem-pto/spetsialnostipto/" target="_blank" rel="noopener" class="choice-card">
+        <span class="big-icon">✉️</span>
+        <h3>Я хочу работать в почте и связи</h3>
+        <p style="font-size:14px; color:#555; margin-bottom:10px;">Что нужно подтянуть уже сейчас:</p>
+        <ul>
+          <li><strong>Информатика</strong> — цифровые сервисы, программы</li>
+          <li><strong>Обществоведение</strong> — работа с людьми, услуги</li>
+          <li><strong>Русский и белорусский язык</strong> — общение, документы</li>
+          <li><strong>Внимательность и организованность</strong> — логистика, обработка</li>
+        </ul>
+        <p style="margin-top:14px; font-size:14px; color:#1e6bb8; font-weight:600;">Маршрут: 9 класс → МГЭК (почтовая связь) → работа в «Белпочте» / «Европочте» или вуз</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="cta-box">
+    <h2>Твой маршрут начинается здесь</h2>
+    <p>Могилёвский государственный электротехнический колледж ждёт тебя. Энергетика или связь — выбери своё направление.</p>
+    <a href="https://mpek.by/" target="_blank" rel="noopener" class="cta-button">Перейти на сайт МГЭК</a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <p>Могилёвский государственный электротехнический колледж · Проект «Образование через профессию»</p>
+  </div>
+</footer>
+
+</body>
+</html>

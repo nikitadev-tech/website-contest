@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Образование в настоящем — МГЭК</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; background: #f4f8fb; color: #2c3e50; line-height: 1.6; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+  .page-header { background: linear-gradient(135deg, #0d3b66 0%, #1e6bb8 100%); color: #fff; padding: 50px 0 40px; }
+  .page-header .container { text-align: center; }
+  .page-header h1 { font-size: 30px; font-weight: 800; margin-bottom: 12px; }
+  .page-header p { font-size: 16px; opacity: 0.9; max-width: 700px; margin: 0 auto; }
+
+  .back-link { display: inline-block; margin: 20px 0 0; color: #1e6bb8; text-decoration: none; font-weight: 600; font-size: 14px; }
+  .back-link:hover { text-decoration: underline; }
+
+  .section { padding: 40px 0; }
+  .section h2 { font-size: 24px; color: #0d3b66; margin-bottom: 24px; padding-bottom: 10px; border-bottom: 3px solid #1e6bb8; }
+
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+
+  .info-card { background: #fff; border-radius: 14px; padding: 24px; box-shadow: 0 4px 14px rgba(0,0,0,0.06); border-left: 4px solid #1e6bb8; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  .info-card:hover { transform: translateY(-5px); box-shadow: 0 12px 24px rgba(0,0,0,0.12); }
+  .info-card h3 { font-size: 18px; color: #0d3b66; margin-bottom: 8px; }
+  .info-card .tag { display: inline-block; background: #e8f1fa; color: #1e6bb8; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 20px; margin-bottom: 10px; }
+  .info-card p { font-size: 14px; color: #555; }
+
+  .college-highlight { background: linear-gradient(135deg, #0d3b66 0%, #1e6bb8 100%); color: #fff; border-radius: 16px; padding: 32px; margin: 30px 0; }
+  .college-highlight h3 { font-size: 22px; margin-bottom: 14px; }
+  .college-highlight p { font-size: 15px; opacity: 0.95; margin-bottom: 10px; }
+  .college-highlight ul { margin: 14px 0 0 20px; font-size: 15px; opacity: 0.95; }
+  .college-highlight li { margin-bottom: 6px; }
+
+  .footer { padding: 30px 0; font-size: 13px; color: #8899aa; border-top: 1px solid #e0e8f0; background: #fff; text-align: center; }
+
+  @media (max-width: 600px) { .page-header h1 { font-size: 22px; } .section h2 { font-size: 20px; } .card-grid { grid-template-columns: 1fr; } .college-highlight { padding: 24px 20px; } }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <div class="container">
+    <h1>Образование в настоящем</h1>
+    <p>Где учат лучших — и люди, которые двигают промышленность и науку</p>
+  </div>
+</header>
+
+<div class="container">
+  <a href="index.html" class="back-link">← На главную</a>
+</div>
+
+<section class="section">
+  <div class="container">
+    <h2>Ведущие учебные заведения по нашим направлениям</h2>
+    <div class="card-grid">
+      <div class="info-card">
+        <span class="tag">Энергетика · IT · Радиоэлектроника</span>
+        <h3>БГУИР</h3>
+        <p>Белорусский государственный университет информатики и радиоэлектроники. Готовит инженеров по радиоэлектронике, телекоммуникациям, информационным и управляющим системам. Выпускники работают в энергетике, связи и IT-отрасли.</p>
+      </div>
+      <div class="info-card">
+        <span class="tag">Энергетика · Инженерия</span>
+        <h3>БНТУ</h3>
+        <p>Белорусский национальный технический университет — главная инженерная школа страны. Энергетический факультет готовит специалистов для энергосистемы, промышленности и БелАЭС.</p>
+      </div>
+      <div class="info-card">
+        <span class="tag">Сельское хозяйство</span>
+        <h3>БГСХА (Горки)</h3>
+        <p>Белорусская государственная сельскохозяйственная академия — прямая наследница Горы-Горецкого института. Один из ведущих вузов страны, готовит агрономов, инженеров, экономистов для АПК.</p>
+      </div>
+      <div class="info-card">
+        <span class="tag">Физика · IT · Связь</span>
+        <h3>БГУ</h3>
+        <p>Белорусский государственный университет. Факультет радиофизики и компьютерных технологий готовит специалистов по телекоммуникациям, цифровой связи и физике энергетических систем.</p>
+      </div>
+      <div class="info-card">
+        <span class="tag">Энергетика · Автоматизация</span>
+        <h3>БРУ (Могилёв)</h3>
+        <p>Белорусско-Российский университет. Электротехнический факультет выпускает инженеров по электроснабжению, автоматизации производств и энергоэффективным технологиям.</p>
+      </div>
+      <div class="info-card">
+        <span class="tag">Энергетика · Сети</span>
+        <h3>ПГУ (Полоцк)</h3>
+        <p>Полоцкий государственный университет. Имеет сильную инженерную базу для подготовки специалистов в области энергетики, электрических сетей и промышленной электроники.</p>
+      </div>
+    </div>
+
+    <div class="college-highlight">
+      <h3>Могилёвский государственный электротехнический колледж</h3>
+      <p>Наш колледж готовит кадры по двум ключевым направлениям — энергетика и почтовая связь.</p>
+      <ul>
+        <li><strong>Энергетика:</strong> электромонтёр по ремонту и обслуживанию электрооборудования, электромеханик по лифтам, электромонтёр по распределительным сетям</li>
+        <li><strong>Почта:</strong> оператор почтовой связи — продавец (интегрированная квалификация для работы на объектах «Белпочты» и «Европочты»)</li>
+      </ul>
+      <p style="margin-top:14px;">Выпускники получают две квалификации и могут работать как в энергосистеме, так и в почтовой отрасли.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:#fff;">
+  <div class="container">
+    <h2>Вклад в развитие страны</h2>
+    <div class="card-grid">
+      <div class="info-card">
+        <h3>Промышленность</h3>
+        <p>Инженеры-энергетики обеспечивают работу предприятий, городов и транспорта. Без них не было бы ни заводов, ни света в домах.</p>
+      </div>
+      <div class="info-card">
+        <h3>Наука и IT</h3>
+        <p>Выпускники технических вузов работают в Академии наук, IT-компаниях, создают системы управления, связи и защиты информации.</p>
+      </div>
+      <div class="info-card">
+        <h3>Связь и почта</h3>
+        <p>Почтовые работники соединяют людей и города. Современная почта — это не только письма, но и логистика, финансовые услуги, торговля.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p>Могилёвский государственный электротехнический колледж · Проект «Образование через профессию»</p>
+  </div>
+</footer>
+
+</body>
+</html>
